@@ -1,0 +1,10 @@
+{
+  "name": "MY GROWTH 30",
+  "short_name": "Growth 30",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fafbf8",
+  "theme_color": "#718b75",
+  "description": "Pendamping kebiasaan dan perubahan diri selama 30 hari.",
+  "icons": []
+}
