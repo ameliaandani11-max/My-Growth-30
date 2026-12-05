@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#718b75">
+<meta name="description" content="MY GROWTH 30 — pendamping kebiasaan dan perubahan diri selama 30 hari.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MY GROWTH 30</title>
+<style>
+:root{--sage:#718b75;--deep:#385344;--pale:#edf2eb;--cream:#fafbf8;--ink:#26352c;--muted:#718078;--line:#e2e9e0;--white:#fff;--shadow:0 8px 28px #334b3810}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:86px}
+header{background:linear-gradient(135deg,#718b75,#496b55);color:#fff;padding:25px 20px 23px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.tag{font-size:11px;background:#ffffff24;padding:6px 10px;border-radius:20px}
+h1{font-size:27px;line-height:1.15;margin:20px 0 6px}header p{margin:0;color:#e8efe8;font-size:13px}
+.wrap{max-width:720px;margin:auto;padding:0 16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-1px;transform:translateY(-1px)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:22px;color:var(--deep)}
+main{padding-top:15px}.section{display:none}.section.active{display:block}.section-title{font-size:18px;margin:18px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.progress{height:8px;background:#edf1eb;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--sage);width:0%;border-radius:10px;transition:width .2s}
+.btn{border:0;border-radius:12px;background:var(--sage);color:#fff;padding:11px 14px;font-weight:650;cursor:pointer}.btn.secondary{background:var(--pale);color:var(--deep)}.btn.ghost{background:transparent;color:var(--deep);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#f4f7f2;border-radius:14px;padding:13px}.tile b{display:block;font-size:14px}.tile span{font-size:11px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eff2ed}.check:last-child{border:0}.check input{accent-color:var(--sage);width:18px;height:18px;margin-top:2px}.check label{flex:1}
+input[type=text],input[type=number],input[type=time],input[type=date],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 10px}
+textarea{min-height:86px;resize:vertical}.fieldlabel{font-size:12px;color:var(--muted);font-weight:650}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#748078;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 8px;cursor:pointer}nav button strong{font-size:19px;font-weight:500}nav button.active{color:var(--deep);font-weight:800}
+.pill{display:inline-block;background:var(--pale);color:var(--deep);border-radius:20px;padding:4px 9px;font-size:11px}
+.notice{background:#f4f6ed;border-left:3px solid var(--sage);padding:11px 12px;border-radius:9px;font-size:12px;color:#526354}
+.daylist{display:grid;gap:8px}.day{border:1px solid var(--line);border-radius:12px;padding:11px}.day b{font-size:13px}.day small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">MY GROWTH 30</div><div class="tag">SAGE GREEN EDITION</div></div>
+ <h1>Become 1% Better<br>Every Day.</h1><p>30 hari untuk membangun kehidupan yang lebih terarah.</p>
+</div></header>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat"><small>Hari program</small><strong id="dayStat">01 / 30</strong></div>
+  <div class="stat"><small>Target screen time</small><strong id="limitStat">6 jam</strong></div>
+  <div class="stat"><small>Kebiasaan hari ini</small><strong id="habitStat">0 / 7</strong></div>
+  <div class="stat"><small>Streak</small><strong id="streakStat">0 hari</strong></div>
+ </div>
+ <main>
+  <section id="home" class="section active">
+   <h2 class="section-title">Selamat datang kembali 🌱</h2>
+   <div class="card"><div class="row"><b>Progres tantangan 30 hari</b><span class="pill" id="overallPct">0%</span></div><div class="progress"><span id="overallBar"></span></div><div class="muted">Mulai 6 Desember 2026 · Selesai 4 Januari 2027</div></div>
+   <h3 class="section-title">Fokus hari ini</h3><div class="card" id="todayFocus">Memulai langkah kecil adalah sebuah kemajuan.</div>
+   <h3 class="section-title">Akses cepat</h3>
+   <div class="grid">
+    <div class="tile"><b>📚 Membaca</b><span>Catat halaman bacaanmu</span></div>
+    <div class="tile"><b>🎓 Akademik</b><span>Jaga progres skripsi</span></div>
+    <div class="tile"><b>🗣️ Komunikasi</b><span>Latih keberanian bicara</span></div>
+    <div class="tile"><b>🌿 Kesehatan</b><span>Gerak dan istirahat</span></div>
+   </div>
+   <div class="notice" style="margin-top:12px">Ingat: targetnya bukan tidak pernah memegang HP. Targetnya adalah kamu yang mengendalikan waktu dan perhatianmu.</div>
+  </section>
+
+  <section id="schedule" class="section">
+   <h2 class="section-title">Jadwal harian</h2>
+   <div class="notice">Jadwal ini fleksibel. Sesuaikan dengan kuliah, organisasi, ibadah, dan kebutuhan istirahatmu.</div>
+   <div class="card" id="scheduleList"></div>
+   <h3 class="section-title">Pengingat</h3>
+   <div class="card">
+    <p class="muted">Atur pengingat harian. Izinkan notifikasi saat diminta. Pengingat dari browser paling andal saat aplikasi/peramban masih aktif.</p>
+    <label class="fieldlabel">Jam pengingat evaluasi malam</label><input type="time" id="reminderTime" value="20:30">
+    <button class="btn" id="saveReminder">Simpan pengingat</button>
+    <button class="btn secondary" id="notifyTest">Tes notifikasi</button>
+    <p class="muted" id="notifyStatus">Status notifikasi belum diperiksa.</p>
+   </div>
+  </section>
+
+  <section id="phone" class="section">
+   <h2 class="section-title">Phone control</h2>
+   <div class="card">
+    <div class="row"><b>Target penggunaan HP</b><span class="pill" id="phoneLimit">6 jam</span></div>
+    <p class="muted">Catat screen time dari menu Digital Wellbeing Android. Aplikasi web ini tidak bisa membaca atau memblokir penggunaan aplikasi lain secara langsung.</p>
+    <label class="fieldlabel">Total screen time hari ini (menit)</label><input type="number" min="0" max="1440" id="screenMinutes" placeholder="Contoh: 325">
+    <button class="btn" id="saveScreen">Simpan screen time</button>
+    <div class="progress"><span id="screenBar"></span></div><div class="muted" id="screenResult">Belum ada catatan hari ini.</div>
+   </div>
+   <div class="card">
+    <b>Batasi TikTok, Instagram, YouTube</b>
+    <p class="muted">Di Android buka Pengaturan → Kesehatan Digital & kontrol orang tua → Dasbor → pilih aplikasi → Timer aplikasi. Nama menu dapat sedikit berbeda di tiap merek HP.</p>
+    <div class="notice">Saran batas awal: gabungan waktu hiburan media sosial maksimal 6 jam pada minggu pertama, lalu turunkan bertahap menjadi 5 jam, 4,5 jam, dan 4 jam.</div>
+   </div>
+  </section>
+
+  <section id="growth" class="section">
+   <h2 class="section-title">Growth tracker</h2>
+   <div class="card">
+    <b>🎓 Akademik & skripsi</b>
+    <label class="fieldlabel">Apa yang kamu kerjakan hari ini?</label><textarea id="academic" placeholder="Contoh: membaca 1 jurnal tentang autonomy-supportive teaching..."></textarea>
+    <label class="fieldlabel">Durasi fokus (menit)</label><input type="number" id="academicTime" min="0" placeholder="30">
+    <button class="btn secondary" id="saveAcademic">Simpan progres akademik</button>
+    <div class="muted" id="academicSaved"></div>
+   </div>
+   <div class="card">
+    <b>📖 Membaca</b>
+    <label class="fieldlabel">Judul buku / bacaan</label><input type="text" id="bookTitle" placeholder="Judul bacaan">
+    <label class="fieldlabel">Halaman yang dibaca</label><input type="number" id="pages" min="0" placeholder="10">
+    <button class="btn secondary" id="saveReading">Simpan bacaan</button><div class="muted" id="readingSaved"></div>
+   </div>
+   <div class="card">
+    <b>🏃 Olahraga & kesehatan</b>
+    <label class="fieldlabel">Aktivitas dan durasi (menit)</label><input type="text" id="exercise" placeholder="Jalan kaki, 20 menit">
+    <button class="btn secondary" id="saveExercise">Simpan aktivitas</button><div class="muted" id="exerciseSaved"></div>
+   </div>
+   <div class="card">
+    <b>🗣️ Komunikasi & percaya diri</b>
+    <label class="fieldlabel">Latihan atau interaksi yang dilakukan</label><textarea id="communication" placeholder="Contoh: menyapa teman dan menyampaikan pendapat saat diskusi."></textarea>
+    <button class="btn secondary" id="saveCommunication">Simpan latihan</button><div class="muted" id="communicationSaved"></div>
+   </div>
+  </section>
+
+  <section id="journal" class="section">
+   <h2 class="section-title">Daily journal</h2>
+   <div class="card">
+    <label class="fieldlabel">Tanggal jurnal</label><input type="date" id="journalDate">
+    <label class="fieldlabel">Apa pencapaian kecilmu hari ini?</label><textarea id="win" placeholder="Hari ini aku berhasil..."></textarea>
+    <label class="fieldlabel">Apa tantangan yang kamu hadapi?</label><textarea id="challenge" placeholder="Aku merasa kesulitan ketika..."></textarea>
+    <label class="fieldlabel">Apa yang ingin diperbaiki besok?</label><textarea id="tomorrow" placeholder="Besok aku akan mencoba..."></textarea>
+    <label class="fieldlabel">Suasana hati</label><select id="mood"><option>Baik</option><option>Cukup baik</option><option>Biasa saja</option><option>Lelah</option><option>Kurang baik</option></select>
+    <button class="btn" id="saveJournal">Simpan jurnal</button><p class="muted" id="journalSaved"></p>
+   </div>
+   <h3 class="section-title">Evaluasi kebiasaan harian</h3><div class="card" id="habitList"></div>
+  </section>
+ </main>
+ <footer>MY GROWTH 30 · Bertumbuh sedikit demi sedikit 🌱</footer>
+</div>
+<nav>
+ <button class="active" data-tab="home"><strong>⌂</strong>Beranda</button>
+ <button data-tab="schedule"><strong>◷</strong>Jadwal</button>
+ <button data-tab="phone"><strong>▣</strong>HP</button>
+ <button data-tab="growth"><strong>↗</strong>Tracker</button>
+ <button data-tab="journal"><strong>✎</strong>Jurnal</button>
+</nav>
+<script>
+const START = new Date(2026,11,6), END = new Date(2027,0,4);
+const habits=["Menggunakan HP sesuai batas waktu","Tidak membuka media sosial setelah bangun","Belajar atau mengerjakan skripsi","Membaca sesuatu yang bermanfaat","Melatih komunikasi atau keberanian","Beraktivitas fisik minimal 20 menit","Menyelesaikan prioritas hari ini"];
+const schedules=[["05:00","Bangun, ibadah, rapikan tempat tidur"],["05:30","Olahraga ringan / jalan kaki"],["06:00","Mandi dan sarapan"],["07:00","Membaca atau belajar"],["08:00","Kuliah / kegiatan akademik"],["12:00","Istirahat dan makan"],["13:00","Tugas kuliah / skripsi"],["15:00","Aktivitas pribadi dan olahraga"],["16:00","Kegiatan rumah / organisasi"],["19:00","Belajar keterampilan dan membaca"],["20:00","Waktu media sosial terjadwal"],["20:30","Evaluasi dan jurnal harian"],["21:30","Tidur"]];
+const challenges=["Catat screen time dan aplikasi paling banyak digunakan.","Matikan notifikasi media sosial yang tidak penting.","Jangan membuka media sosial sebelum pukul 09.00.","Membaca buku selama 10 menit.","Belajar fokus 25 menit tanpa HP.","Jalan kaki minimal 20 menit.","Evaluasi kebiasaan dan rapikan lingkungan belajar.","Buat daftar tiga prioritas harian.","Kerjakan tugas akademik selama 2 sesi × 25 menit.","Membaca 5–10 halaman buku.","Sapa seseorang yang jarang diajak ngobrol.","Latihan berbicara sendiri selama 3 menit.","Olahraga minimal 20 menit.","Evaluasi minggu kedua.","Cari dan baca satu jurnal ilmiah sesuai topik skripsi.","Buat rangkuman dari bacaan.","Latihan menyampaikan pendapat dalam diskusi.","Belajar satu keterampilan baru selama 30 menit.","Rekam dirimu berbicara selama 3–5 menit.","Kerjakan skripsi selama 60 menit.","Evaluasi komunikasi dan akademik.","Selesaikan satu pekerjaan yang selama ini ditunda.","Berani memulai percakapan.","Membaca buku selama 20 menit.","Selesaikan satu target akademik.","Lakukan aktivitas di luar rumah tanpa terus melihat HP.","Latihan presentasi selama 5 menit.","Refleksi diri tanpa HP.","Evaluasi perkembangan 29 hari.","Buat komitmen dan target 60 hari berikutnya."];
+const key='myGrowth30_v1'; let data=JSON.parse(localStorage.getItem(key)||'{}');
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+function dayNum(){let n=Math.floor((new Date()-START)/86400000)+1;return Math.max(1,Math.min(30,n))}
+function limit(){let d=dayNum();return d<=7?360:d<=14?300:d<=21?270:240}
+function getDay(){let k=todayKey();data.days=data.days||{};data.days[k]=data.days[k]||{checks:[]};return data.days[k]}
+function render(){
+ let d=dayNum(), t=getDay(), count=t.checks.length, pct=Math.round((Object.values(data.days||{}).reduce((a,x)=>a+(x.checks||[]).length,0)/210)*100);
+ document.getElementById('dayStat').textContent=String(d).padStart(2,'0')+' / 30';
+ document.getElementById('limitStat').textContent=(limit()/60)+' jam';
+ document.getElementById('habitStat').textContent=count+' / 7';
+ document.getElementById('streakStat').textContent=(data.streak||0)+' hari';
+ document.getElementById('overallPct').textContent=Math.min(100,pct)+'%';document.getElementById('overallBar').style.width=Math.min(100,pct)+'%';
+ document.getElementById('todayFocus').textContent='Hari '+d+': '+challenges[d-1];
+ document.getElementById('phoneLimit').textContent=(limit()/60)+' jam';
+ document.getElementById('scheduleList').innerHTML=schedules.map(s=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #eff2ed"><b>${s[0]}</b><span style="text-align:right;font-size:13px">${s[1]}</span></div>`).join('');
+ document.getElementById('habitList').innerHTML=habits.map((h,i)=>`<div class="check"><input type="checkbox" id="h${i}" ${t.checks.includes(i)?'checked':''}><label for="h${i}">${h}</label></div>`).join('');
+ habits.forEach((h,i)=>document.getElementById('h'+i).addEventListener('change',e=>{let a=getDay().checks;a=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);getDay().checks=a;save();render()}));
+ document.getElementById('journalDate').value=todayKey();
+ let sm=t.screen||0;document.getElementById('screenMinutes').value=sm||'';document.getElementById('screenBar').style.width=Math.min(100,sm/limit()*100)+'%';document.getElementById('screenResult').textContent=sm?`${Math.floor(sm/60)} jam ${sm%60} menit dari target ${limit()/60} jam.`:'Belum ada catatan hari ini.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+document.getElementById('saveScreen').onclick=()=>{let n=+document.getElementById('screenMinutes').value;if(n<0||n>1440)return alert('Masukkan menit antara 0–1440.');getDay().screen=n;save();render()};
+function bindSave(id,fields,out,msg){document.getElementById(id).onclick=()=>{let obj={};fields.forEach(f=>obj[f]=document.getElementById(f).value);data.logs=data.logs||{};data.logs[todayKey()]=data.logs[todayKey()]||{};data.logs[todayKey()][id]=obj;save();document.getElementById(out).textContent=msg;}}
+bindSave('saveAcademic',['academic','academicTime'],'academicSaved','Progres akademik tersimpan di perangkat ini.');
+bindSave('saveReading',['bookTitle','pages'],'readingSaved','Catatan membaca tersimpan.');
+bindSave('saveExercise',['exercise'],'exerciseSaved','Aktivitas tersimpan.');
+bindSave('saveCommunication',['communication'],'communicationSaved','Latihan komunikasi tersimpan.');
+document.getElementById('saveJournal').onclick=()=>{data.journals=data.journals||{};data.journals[document.getElementById('journalDate').value]={win:win.value,challenge:challenge.value,tomorrow:tomorrow.value,mood:mood.value};save();journalSaved.textContent='Jurnal tersimpan di perangkat ini.'};
+async function requestNotify(){if(!('Notification'in window)){notifyStatus.textContent='Notifikasi tidak didukung browser ini.';return false}let p=await Notification.requestPermission();notifyStatus.textContent='Izin notifikasi: '+p;return p==='granted'}
+document.getElementById('notifyTest').onclick=async()=>{if(await requestNotify())new Notification('MY GROWTH 30',{body:'Waktunya evaluasi kecil hari ini. Kamu sudah bertumbuh hari ini?'});};
+document.getElementById('saveReminder').onclick=async()=>{if(await requestNotify()){data.reminder=document.getElementById('reminderTime').value;save();notifyStatus.textContent='Jam pengingat disimpan. Buka aplikasi pada jam tersebut agar pengingat berjalan.';}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
